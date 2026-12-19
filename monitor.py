@@ -107,10 +107,21 @@ def scrape(searches):
             locale="es-PE", timezone_id="America/Lima", viewport={"width": 1366, "height": 900},
             user_agent=os.environ.get("USER_AGENT",
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"))
-        ctx.add_cookies([{"name": "li_at", "value": li_at, "domain": ".linkedin.com", "path": "/",
-                          "httpOnly": True, "secure": True, "sameSite": "None"}])
         page = ctx.new_page()
-        page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=60000)
+        # Primero una visita sin sesión para que LinkedIn entregue sus cookies base (bcookie, JSESSIONID);
+        # sin ellas, li_at sola puede provocar un bucle de redirecciones.
+        try:
+            page.goto("https://www.linkedin.com/", wait_until="domcontentloaded", timeout=60000)
+        except Exception as e:
+            log(f"Visita inicial: {str(e).splitlines()[0][:120]}")
+        time.sleep(random.uniform(2, 4))
+        ctx.add_cookies([{"name": "li_at", "value": li_at, "domain": ".www.linkedin.com", "path": "/",
+                          "httpOnly": True, "secure": True, "sameSite": "None"}])
+        log(f"Cookies base: {sorted(c['name'] for c in ctx.cookies())} · largo de li_at: {len(li_at)}")
+        try:
+            page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=60000)
+        except Exception as e:
+            raise RuntimeError("LinkedIn no acepta la sesión (bucle de redirecciones al abrir el feed): la cookie li_at no es válida o LinkedIn cerró esa sesión. Copia de nuevo li_at desde Chrome y actualiza el secreto LINKEDIN_LI_AT.") from e
         time.sleep(random.uniform(3, 6))
         logged = page.locator("#global-nav, .global-nav, [data-test-global-nav]").count() > 0
         log(f"Feed: url={page.url.split('?')[0]} titulo={page.title()!r} sesion={'sí' if logged else 'no'} cookies={sorted(c['name'] for c in ctx.cookies())}")
