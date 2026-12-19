@@ -1,0 +1,68 @@
+{
+  "_nota": "Búsquedas de publicaciones de LinkedIn (última semana, más recientes). Para agregar una, copia un bloque y cambia la palabra clave y el enlace; para pausarla pon activa en false.",
+  "busquedas": [
+    {
+      "palabra_clave": "proveedor desarrollo",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=proveedor%20desarrollo&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "buscamos proveedores tecnológicos",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=buscamos%20proveedores%20tecnol%C3%B3gicos&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "buscamos empresa de desarrollo",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=buscamos%20empresa%20de%20desarrollo&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "requerimos agencia web",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=requerimos%20agencia%20web&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "rediseño de página web",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=redise%C3%B1o%20de%20p%C3%A1gina%20web&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "convocatoria de proveedores software",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=convocatoria%20de%20proveedores%20software&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "integración de sistemas proveedor",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=integraci%C3%B3n%20de%20sistemas%20proveedor&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "diseño UX UI proveedor",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=dise%C3%B1o%20UX%20UI%20proveedor&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "desarrollo WordPress proyecto",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=desarrollo%20WordPress%20proyecto&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    },
+    {
+      "palabra_clave": "plataforma web licitación",
+      "enlace": "https://www.linkedin.com/search/results/content/?keywords=plataforma%20web%20licitaci%C3%B3n&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D",
+      "activa": true
+    }
+  ],
+  "exclusiones": [
+    "CAS",
+    "practicante",
+    "prácticas",
+    "plásticos",
+    "empaques",
+    "packaging",
+    "etiquetas",
+    "envases",
+    "insumos",
+    "maquinaria",
+    "obras"
+  ]
+}

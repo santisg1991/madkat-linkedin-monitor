@@ -1,0 +1,66 @@
+name: Monitor de LinkedIn
+
+on:
+  schedule:
+    # Lunes a viernes, 6:05 a. m. de Lima (11:05 UTC), antes del agente comercial de las 6:35.
+    - cron: "5 11 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkedin-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Leer LinkedIn
+        id: run
+        env:
+          LINKEDIN_LI_AT: ${{ secrets.LINKEDIN_LI_AT }}
+        run: |
+          if [ -z "$LINKEDIN_LI_AT" ]; then
+            mkdir -p data
+            printf '{"fecha": "%s", "ok": false, "mensaje": "Falta el secreto LINKEDIN_LI_AT."}\n' "$(TZ=America/Lima date '+%Y-%m-%d %H:%M')" > data/status.json
+            echo "Falta el secreto LINKEDIN_LI_AT"
+          else
+            python monitor.py || echo "failed=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Guardar resultados en el repositorio
+        run: |
+          git config user.name "madkat-monitor"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "LinkedIn: publicaciones del $(TZ=America/Lima date +%d/%m/%Y)"
+          git push
+
+      # Las capturas muestran tu LinkedIn: solo se guardan si el repositorio es privado.
+      - name: Guardar capturas para revisar fallos
+        if: always() && github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Marcar fallo
+        if: steps.run.outputs.failed == '1'
+        run: exit 1
