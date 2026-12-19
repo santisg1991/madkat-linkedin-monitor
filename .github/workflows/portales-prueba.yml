@@ -1,0 +1,21 @@
+name: Prueba de acceso a portales
+on: workflow_dispatch
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probar portales
+        run: |
+          for u in \
+            https://sap.pj.gob.pe/portalabastecimiento-web/Convocatorias8uit \
+            https://prod6.seace.gob.pe/buscador-publico/contrataciones \
+            https://prod4.seace.gob.pe/openegocio/ \
+            https://www.midagri.gob.pe/portal \
+            https://8uit.minsa.gob.pe/portal \
+            https://8uit.hospitaldeventanilla.gob.pe/8uits/public/portal \
+            https://8uit.otass.gob.pe/portal \
+            https://limacompra.munlima.gob.pe/entidad/EMAPE \
+            https://www.trabajaperu.gob.pe/convocatoria-de-terceros-y-servicios/ ; do
+            code=$(curl -s -o /tmp/p.html -m 30 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36" -w '%{http_code}' "$u" || true)
+            echo "RESULTADO $code $(wc -c < /tmp/p.html 2>/dev/null || echo 0)B $u"
+          done
