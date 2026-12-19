@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-18 23:46",
+ "fecha": "2026-12-18 23:50",
  "ok": false,
- "mensaje": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.linkedin.com/feed/\nCall log:\n  - navigating to \"https://www.linkedin.com/feed/\", waiting until \"domcontentloaded\"\n",
+ "mensaje": "LinkedIn no reconoce la sesión: la cookie li_at no es válida, venció o LinkedIn la cerró al usarse desde otro lugar. Copia de nuevo li_at y actualiza el secreto LINKEDIN_LI_AT.",
  "busquedas": 0,
  "nuevas": 0,
  "descartadas_o_repetidas": 0
