@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-18 23:43",
+ "fecha": "2026-12-18 23:46",
  "ok": false,
- "mensaje": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.linkedin.com/search/results/content/?keywords=proveedor%20desarrollo&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D\nCall log:\n  - navigating to \"https://www.linkedin.com/search/results/content/?keywords=proveedor%20desarrollo&datePosted=%5B%22past-week%22%5D&sortBy=%5B%22date_posted%22%5D\", waiting until \"domcontentloaded\"\n",
+ "mensaje": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.linkedin.com/feed/\nCall log:\n  - navigating to \"https://www.linkedin.com/feed/\", waiting until \"domcontentloaded\"\n",
  "busquedas": 0,
  "nuevas": 0,
  "descartadas_o_repetidas": 0
