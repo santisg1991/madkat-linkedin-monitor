@@ -98,9 +98,9 @@ def is_blocked(page):
 
 
 def scrape(searches):
-    li_at = os.environ["LINKEDIN_LI_AT"].strip()
+    li_at = os.environ["LINKEDIN_LI_AT"].strip().strip('"').strip()
     DEBUG_DIR.mkdir(exist_ok=True)
-    results, done = [], 0
+    results, done, errors = [], 0, 0
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled"])
         ctx = browser.new_context(
@@ -112,15 +112,18 @@ def scrape(searches):
         page = ctx.new_page()
         page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=60000)
         time.sleep(random.uniform(3, 6))
-        if is_blocked(page):
+        logged = page.locator("#global-nav, .global-nav, [data-test-global-nav]").count() > 0
+        log(f"Feed: url={page.url.split('?')[0]} titulo={page.title()!r} sesion={'sí' if logged else 'no'} cookies={sorted(c['name'] for c in ctx.cookies())}")
+        if is_blocked(page) or not logged:
             page.screenshot(path=str(DEBUG_DIR / "login.png"))
-            raise RuntimeError("LinkedIn pidió iniciar sesión o verificación: la cookie li_at venció o la cuenta está en revisión.")
+            raise RuntimeError("LinkedIn no reconoce la sesión: la cookie li_at no es válida, venció o LinkedIn la cerró al usarse desde otro lugar. Copia de nuevo li_at y actualiza el secreto LINKEDIN_LI_AT.")
         for i, (kw, url) in enumerate(searches):
             log(f"Búsqueda {i + 1}/{len(searches)}: {kw}")
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            except PWTimeout:
-                log("  tiempo agotado, sigo con la siguiente")
+            except Exception as e:
+                errors += 1
+                log(f"  no cargó ({str(e).splitlines()[0][:120]}), sigo con la siguiente")
                 continue
             if is_blocked(page):
                 page.screenshot(path=str(DEBUG_DIR / f"bloqueo-{i}.png"))
@@ -147,6 +150,8 @@ def scrape(searches):
             done += 1
             time.sleep(random.uniform(6, 12))
         browser.close()
+    if errors and not done:
+        raise RuntimeError(f"Ninguna búsqueda cargó ({errors} errores); la sesión de LinkedIn probablemente no es válida.")
     return results, done
 
 
